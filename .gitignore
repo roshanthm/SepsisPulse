@@ -1,0 +1,17 @@
+# Raw & processed datasets (too large for GitHub)
+dataset/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
