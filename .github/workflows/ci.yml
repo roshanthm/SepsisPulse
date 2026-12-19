@@ -19,4 +19,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy pandas scikit-learn lightgbm shap matplotlib fastapi pydantic httpx pytest
       - name: Run unit tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: pytest -v -k "not reconciliation"
