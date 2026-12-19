@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,9 @@ from src.data.preprocess import EXPECTED_COLUMNS
 from src.explainability.shap_explainer import compute_shap_explanations
 from src.features.feature_engineering import compute_patient_features
 
+PROJECT_ROOT: Path = Path(__file__).resolve().parents[2]
+DEFAULT_MODEL_PATH: Path = PROJECT_ROOT / "models" / "sepsispulse_lightgbm.txt"
+DEFAULT_METADATA_PATH: Path = PROJECT_ROOT / "models" / "sepsispulse_lightgbm_metadata.json"
 INPUT_COLUMNS: list[str] = [c for c in EXPECTED_COLUMNS if c != "SepsisLabel"]
 
 
@@ -22,11 +26,18 @@ class SepsisPredictor:
 
     def __init__(
         self,
-        model_path: Path = Path(r"F:\SepsisPulse\models\sepsispulse_lightgbm.txt"),
-        metadata_path: Path = Path(r"F:\SepsisPulse\models\sepsispulse_lightgbm_metadata.json"),
+        model_path: Path | str | None = None,
+        metadata_path: Path | str | None = None,
     ) -> None:
-        self.model_path = Path(model_path)
-        self.metadata_path = Path(metadata_path)
+        resolved_model = model_path or os.environ.get("SEPSISPULSE_MODEL_PATH") or DEFAULT_MODEL_PATH
+        resolved_meta = metadata_path or os.environ.get("SEPSISPULSE_METADATA_PATH") or DEFAULT_METADATA_PATH
+        self.model_path = Path(resolved_model)
+        self.metadata_path = Path(resolved_meta)
+
+        if not self.model_path.is_file():
+            raise FileNotFoundError(f"Model artifact not found: {self.model_path}")
+        if not self.metadata_path.is_file():
+            raise FileNotFoundError(f"Metadata artifact not found: {self.metadata_path}")
 
         meta = json.loads(self.metadata_path.read_text(encoding="utf-8"))
         self.feature_cols: list[str] = list(meta["features"])

@@ -154,13 +154,13 @@ def predict_stored_patient(
     patient_id: str, opts: StoredPredictOptions = StoredPredictOptions()
 ) -> PredictionResponse:
     storage = _get_storage()
-    predictor = _get_predictor()
     pat = storage.get_patient(patient_id)
     if pat is None:
         raise HTTPException(status_code=404, detail="Patient not found")
     obs = storage.get_observations(patient_id)
     if not obs:
         raise HTTPException(status_code=400, detail="No observations recorded for patient")
+    predictor = _get_predictor()
 
     records = _reconstruct_inference_records(pat, obs)
     latest_iculos = int(obs[-1]["ICULOS"])
@@ -187,13 +187,13 @@ def replay_stored_patient(
     patient_id: str, opts: StoredPredictOptions = StoredPredictOptions()
 ) -> ReplayResponse:
     storage = _get_storage()
-    predictor = _get_predictor()
     pat = storage.get_patient(patient_id)
     if pat is None:
         raise HTTPException(status_code=404, detail="Patient not found")
     obs = storage.get_observations(patient_id)
     if not obs:
         raise HTTPException(status_code=400, detail="No observations recorded for patient")
+    predictor = _get_predictor()
 
     records = _reconstruct_inference_records(pat, obs)
     try:
