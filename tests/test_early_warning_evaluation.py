@@ -5,7 +5,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src.evaluation.early_warning_evaluation import evaluate_threshold, group_alert_episodes
+from src.evaluation.early_warning_evaluation import (
+    evaluate_threshold,
+    evaluate_warning_windows,
+    group_alert_episodes,
+)
 
 
 def test_group_alert_episodes_and_cooldown() -> None:
@@ -52,3 +56,30 @@ def test_evaluate_threshold_lead_time_and_false_alarms() -> None:
     assert res["neg_patient_days"] == 1.0
     assert res["fp_episodes"] == 2
     assert res["fp_episodes_per_patient_day"] == 2.0
+
+
+def test_evaluate_warning_windows_buckets() -> None:
+    rows = []
+    # p1: onset_ref=46 (first_pos=40), alert at 10 (lead=36, >24h) and 42 (lead=4, <=6h)
+    for h in range(1, 50):
+        rows.append({"patient_id": "p1", "ICULOS": h, "SepsisLabel": 1 if h >= 40 else 0})
+    # p2: onset_ref=26 (first_pos=20), alert at 28 (at_or_after_onset)
+    for h in range(1, 30):
+        rows.append({"patient_id": "p2", "ICULOS": h, "SepsisLabel": 1 if h >= 20 else 0})
+    # p3: starts at 1 -> excluded
+    for h in range(1, 10):
+        rows.append({"patient_id": "p3", "ICULOS": h, "SepsisLabel": 1})
+
+    df = pd.DataFrame(rows)
+    probs = np.zeros(len(df), dtype=np.float64)
+    probs[(df["patient_id"] == "p1") & (df["ICULOS"].isin([10, 42]))] = 0.8
+    probs[(df["patient_id"] == "p2") & (df["ICULOS"] == 28)] = 0.8
+    probs[(df["patient_id"] == "p3") & (df["ICULOS"] == 1)] = 0.8
+
+    res = evaluate_warning_windows(df, probs, threshold=0.5, cooldown_hours=0)
+    assert res["starts_at_1_excluded"] == 1
+    assert res["eligible_pos_patients"] == 2
+    assert res["first_alert_buckets"]["earlier_than_24h"] == 1
+    assert res["first_alert_buckets"]["at_or_after_onset"] == 1
+    assert res["window_sensitivity"]["within_6h"] == 0.5
+    assert res["pos_pre24h_fp_episodes"] == 1

@@ -289,6 +289,148 @@
     "fp_episodes_per_patient_day": 0.4487,
     "fp_hours_per_patient_day": 4.282
   },
+  "validation_warning_windows": [
+    {
+      "threshold": 0.3,
+      "cooldown_hours": 0,
+      "starts_at_1_excluded": 76,
+      "eligible_pos_patients": 364,
+      "first_alert_buckets": {
+        "within_6h": 12,
+        "within_6_to_12h": 48,
+        "within_12_to_24h": 75,
+        "earlier_than_24h": 219,
+        "at_or_after_onset": 3,
+        "no_alert": 7
+      },
+      "window_sensitivity": {
+        "within_6h": 0.9093,
+        "within_12h": 0.9341,
+        "within_24h": 0.956,
+        "within_48h": 0.9725
+      },
+      "pos_pre24h_fp_episodes": 531,
+      "pos_pre24h_days": 627.62,
+      "pos_pre24h_fp_per_day": 0.846
+    },
+    {
+      "threshold": 0.5,
+      "cooldown_hours": 0,
+      "starts_at_1_excluded": 76,
+      "eligible_pos_patients": 364,
+      "first_alert_buckets": {
+        "within_6h": 28,
+        "within_6_to_12h": 42,
+        "within_12_to_24h": 68,
+        "earlier_than_24h": 194,
+        "at_or_after_onset": 5,
+        "no_alert": 27
+      },
+      "window_sensitivity": {
+        "within_6h": 0.8132,
+        "within_12h": 0.8434,
+        "within_24h": 0.8819,
+        "within_48h": 0.9121
+      },
+      "pos_pre24h_fp_episodes": 703,
+      "pos_pre24h_days": 622.29,
+      "pos_pre24h_fp_per_day": 1.1297
+    },
+    {
+      "threshold": 0.7,
+      "cooldown_hours": 0,
+      "starts_at_1_excluded": 76,
+      "eligible_pos_patients": 364,
+      "first_alert_buckets": {
+        "within_6h": 39,
+        "within_6_to_12h": 38,
+        "within_12_to_24h": 40,
+        "earlier_than_24h": 147,
+        "at_or_after_onset": 15,
+        "no_alert": 85
+      },
+      "window_sensitivity": {
+        "within_6h": 0.5962,
+        "within_12h": 0.6511,
+        "within_24h": 0.6868,
+        "within_48h": 0.7115
+      },
+      "pos_pre24h_fp_episodes": 659,
+      "pos_pre24h_days": 589.38,
+      "pos_pre24h_fp_per_day": 1.1181
+    }
+  ],
+  "test_warning_windows": [
+    {
+      "threshold": 0.3,
+      "cooldown_hours": 0,
+      "starts_at_1_excluded": 62,
+      "eligible_pos_patients": 378,
+      "first_alert_buckets": {
+        "within_6h": 9,
+        "within_6_to_12h": 45,
+        "within_12_to_24h": 66,
+        "earlier_than_24h": 253,
+        "at_or_after_onset": 1,
+        "no_alert": 4
+      },
+      "window_sensitivity": {
+        "within_6h": 0.9497,
+        "within_12h": 0.9603,
+        "within_24h": 0.9788,
+        "within_48h": 0.9841
+      },
+      "pos_pre24h_fp_episodes": 713,
+      "pos_pre24h_days": 725.96,
+      "pos_pre24h_fp_per_day": 0.9822
+    },
+    {
+      "threshold": 0.5,
+      "cooldown_hours": 0,
+      "starts_at_1_excluded": 62,
+      "eligible_pos_patients": 378,
+      "first_alert_buckets": {
+        "within_6h": 21,
+        "within_6_to_12h": 43,
+        "within_12_to_24h": 51,
+        "earlier_than_24h": 229,
+        "at_or_after_onset": 12,
+        "no_alert": 22
+      },
+      "window_sensitivity": {
+        "within_6h": 0.8069,
+        "within_12h": 0.8439,
+        "within_24h": 0.8862,
+        "within_48h": 0.9021
+      },
+      "pos_pre24h_fp_episodes": 817,
+      "pos_pre24h_days": 712.04,
+      "pos_pre24h_fp_per_day": 1.1474
+    },
+    {
+      "threshold": 0.7,
+      "cooldown_hours": 0,
+      "starts_at_1_excluded": 62,
+      "eligible_pos_patients": 378,
+      "first_alert_buckets": {
+        "within_6h": 34,
+        "within_6_to_12h": 32,
+        "within_12_to_24h": 34,
+        "earlier_than_24h": 175,
+        "at_or_after_onset": 19,
+        "no_alert": 84
+      },
+      "window_sensitivity": {
+        "within_6h": 0.5714,
+        "within_12h": 0.6138,
+        "within_24h": 0.6667,
+        "within_48h": 0.7116
+      },
+      "pos_pre24h_fp_episodes": 835,
+      "pos_pre24h_days": 674.62,
+      "pos_pre24h_fp_per_day": 1.2377
+    }
+  ],
   "test_calibration_10bin": {
     "brier_score": 0.1387,
     "mean_predicted_prob": 0.2938,
@@ -318,5 +460,5 @@
       0.9139
     ]
   },
-  "elapsed_seconds": 26.84
+  "elapsed_seconds": 38.66
 }

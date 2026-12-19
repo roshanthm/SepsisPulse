@@ -149,6 +149,114 @@ def evaluate_threshold(
     }
 
 
+def evaluate_warning_windows(
+    df: pd.DataFrame,
+    probs: np.ndarray,
+    threshold: float,
+    cooldown_hours: int = 0,
+) -> dict[str, Any]:
+    """Evaluate clinically relevant pre-onset warning windows (6h, 12h, 24h, 48h)."""
+    work = df[["patient_id", "ICULOS", TARGET_COL]].copy()
+    work["alert"] = (probs >= threshold).astype(np.int8)
+
+    eligible_pos = 0
+    starts_at_1 = 0
+    # First-alert mutually exclusive buckets
+    first_in_6h = 0
+    first_in_12h = 0
+    first_in_24h = 0
+    first_before_24h = 0
+    first_at_or_after = 0
+    no_alert = 0
+
+    # Any-alert-within-window sensitivity (6h, 12h, 24h, 48h)
+    any_in_6h = 0
+    any_in_12h = 0
+    any_in_24h = 0
+    any_in_48h = 0
+
+    # False-alarm episodes in positive patients before the 24h warning window
+    pos_pre24h_fp_episodes = 0
+    pos_pre24h_hours = 0
+
+    for _, p_df in work.groupby("patient_id", sort=False):
+        p_df = p_df.sort_values("ICULOS", kind="mergesort")
+        iculos = p_df["ICULOS"].to_numpy()
+        labels = p_df[TARGET_COL].to_numpy()
+        alerts = p_df["alert"].to_numpy()
+
+        pos_mask = labels == 1
+        if not pos_mask.any():
+            continue
+        if labels[0] == 1:
+            starts_at_1 += 1
+            continue
+
+        eligible_pos += 1
+        first_pos = int(iculos[pos_mask][0])
+        onset_ref = first_pos + 6
+
+        if not alerts.any():
+            no_alert += 1
+            continue
+
+        alert_hours = iculos[alerts == 1]
+        first_lead = onset_ref - int(alert_hours[0])
+        if first_lead <= 0:
+            first_at_or_after += 1
+        elif first_lead <= 6:
+            first_in_6h += 1
+        elif first_lead <= 12:
+            first_in_12h += 1
+        elif first_lead <= 24:
+            first_in_24h += 1
+        else:
+            first_before_24h += 1
+
+        leads = onset_ref - alert_hours
+        if np.any((leads > 0) & (leads <= 6)):
+            any_in_6h += 1
+        if np.any((leads > 0) & (leads <= 12)):
+            any_in_12h += 1
+        if np.any((leads > 0) & (leads <= 24)):
+            any_in_24h += 1
+        if np.any((leads > 0) & (leads <= 48)):
+            any_in_48h += 1
+
+        pre24_mask = iculos < (onset_ref - 24)
+        if pre24_mask.any():
+            pos_pre24h_hours += int(pre24_mask.sum())
+            eps = group_alert_episodes(
+                iculos[pre24_mask], alerts[pre24_mask], cooldown_hours=cooldown_hours
+            )
+            pos_pre24h_fp_episodes += len(eps)
+
+    pre24_days = pos_pre24h_hours / 24.0 if pos_pre24h_hours > 0 else 0.0
+    return {
+        "threshold": threshold,
+        "cooldown_hours": cooldown_hours,
+        "starts_at_1_excluded": starts_at_1,
+        "eligible_pos_patients": eligible_pos,
+        "first_alert_buckets": {
+            "within_6h": first_in_6h,
+            "within_6_to_12h": first_in_12h,
+            "within_12_to_24h": first_in_24h,
+            "earlier_than_24h": first_before_24h,
+            "at_or_after_onset": first_at_or_after,
+            "no_alert": no_alert,
+        },
+        "window_sensitivity": {
+            "within_6h": round(any_in_6h / eligible_pos, 4) if eligible_pos else 0.0,
+            "within_12h": round(any_in_12h / eligible_pos, 4) if eligible_pos else 0.0,
+            "within_24h": round(any_in_24h / eligible_pos, 4) if eligible_pos else 0.0,
+            "within_48h": round(any_in_48h / eligible_pos, 4) if eligible_pos else 0.0,
+        },
+        "pos_pre24h_fp_episodes": pos_pre24h_fp_episodes,
+        "pos_pre24h_days": round(pre24_days, 2),
+        "pos_pre24h_fp_per_day": round(pos_pre24h_fp_episodes / pre24_days, 4) if pre24_days else 0.0,
+    }
+
+
 def run_phase6_evaluation(
     features_path: Path,
     model_path: Path,
@@ -187,6 +295,14 @@ def run_phase6_evaluation(
         "validation_thresholds": val_results,
         "test_thresholds": test_results,
         "test_threshold_0_50_cooldown_6h": test_cooldown6,
+        "validation_warning_windows": [
+            evaluate_warning_windows(val_df, val_probs, th, cooldown_hours=0)
+            for th in [0.30, 0.50, 0.70]
+        ],
+        "test_warning_windows": [
+            evaluate_warning_windows(test_df, test_probs, th, cooldown_hours=0)
+            for th in [0.30, 0.50, 0.70]
+        ],
         "test_calibration_10bin": {
             "brier_score": round(float(brier_score_loss(y_test, test_probs)), 4),
             "mean_predicted_prob": round(float(np.mean(test_probs)), 4),
