@@ -93,3 +93,32 @@ class HealthResponse(BaseModel):
     model_ready: bool
     model_name: str
     feature_count: Optional[int] = None
+
+
+class PatientCreateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    age: Optional[float] = None
+    gender: Optional[int] = Field(default=None, ge=0, le=1)
+    unit1: Optional[float] = None
+    unit2: Optional[float] = None
+    hosp_adm_time: Optional[float] = None
+
+
+class PatientResponse(BaseModel):
+    patient_id: str
+    age: Optional[float] = None
+    gender: Optional[int] = None
+    unit1: Optional[float] = None
+    unit2: Optional[float] = None
+    hosp_adm_time: Optional[float] = None
+    created_at: str
+
+
+class PatientListResponse(BaseModel):
+    patients: list[PatientResponse]
+
+
+class StoredPredictOptions(BaseModel):
+    include_shap: bool = False
+    top_k_shap: int = Field(default=5, ge=1, le=20)
