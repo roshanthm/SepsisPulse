@@ -1,0 +1,388 @@
+{
+  "dataset_root": "/Users/pavanvanish/SepsisPulse/dataset/raw/challenge-2019-1.0.0/training",
+  "schema": [
+    "HR",
+    "O2Sat",
+    "Temp",
+    "SBP",
+    "MAP",
+    "DBP",
+    "Resp",
+    "EtCO2",
+    "BaseExcess",
+    "HCO3",
+    "FiO2",
+    "pH",
+    "PaCO2",
+    "SaO2",
+    "AST",
+    "BUN",
+    "Alkalinephos",
+    "Calcium",
+    "Chloride",
+    "Creatinine",
+    "Bilirubin_direct",
+    "Glucose",
+    "Lactate",
+    "Magnesium",
+    "Phosphate",
+    "Potassium",
+    "Bilirubin_total",
+    "TroponinI",
+    "Hct",
+    "Hgb",
+    "PTT",
+    "WBC",
+    "Fibrinogen",
+    "Platelets",
+    "Age",
+    "Gender",
+    "Unit1",
+    "Unit2",
+    "HospAdmTime",
+    "ICULOS",
+    "SepsisLabel"
+  ],
+  "cohorts": {
+    "training_setA": {
+      "files": 20336,
+      "readable_patients": 20336,
+      "empty_or_no_rows": 0,
+      "rows": 790215,
+      "positive_patients": 1790,
+      "positive_rows": 17136,
+      "label_rows": {
+        "0": 773079,
+        "1": 17136
+      },
+      "length_hours": {
+        "min": 8,
+        "median": 39,
+        "mean": 38.85793666404406,
+        "max": 336
+      },
+      "missing": {
+        "AST": {
+          "count": 778395,
+          "percent": 98.50420455192574
+        },
+        "Alkalinephos": {
+          "count": 778683,
+          "percent": 98.54065032934075
+        },
+        "BUN": {
+          "count": 725739,
+          "percent": 91.84070158121524
+        },
+        "BaseExcess": {
+          "count": 707834,
+          "percent": 89.57486253741071
+        },
+        "Bilirubin_direct": {
+          "count": 789033,
+          "percent": 99.85042045519258
+        },
+        "Bilirubin_total": {
+          "count": 780522,
+          "percent": 98.77337180387616
+        },
+        "Calcium": {
+          "count": 750897,
+          "percent": 95.02439209582202
+        },
+        "Chloride": {
+          "count": 724438,
+          "percent": 91.67606284365647
+        },
+        "Creatinine": {
+          "count": 737728,
+          "percent": 93.35788361395316
+        },
+        "DBP": {
+          "count": 380297,
+          "percent": 48.12576324164942
+        },
+        "EtCO2": {
+          "count": 790215,
+          "percent": 100.0
+        },
+        "FiO2": {
+          "count": 678060,
+          "percent": 85.80702720145783
+        },
+        "Fibrinogen": {
+          "count": 784185,
+          "percent": 99.23691653537328
+        },
+        "Glucose": {
+          "count": 693559,
+          "percent": 87.76839214644116
+        },
+        "HCO3": {
+          "count": 726598,
+          "percent": 91.94940617426903
+        },
+        "HR": {
+          "count": 61189,
+          "percent": 7.743335674468341
+        },
+        "Hct": {
+          "count": 697157,
+          "percent": 88.22371126845226
+        },
+        "Hgb": {
+          "count": 720394,
+          "percent": 91.1643033857874
+        },
+        "HospAdmTime": {
+          "count": 8,
+          "percent": 0.0010123827059724253
+        },
+        "Lactate": {
+          "count": 763072,
+          "percent": 96.56511202647381
+        },
+        "MAP": {
+          "count": 80858,
+          "percent": 10.232405104939795
+        },
+        "Magnesium": {
+          "count": 728734,
+          "percent": 92.21971235676367
+        },
+        "O2Sat": {
+          "count": 95079,
+          "percent": 12.032041912644027
+        },
+        "PTT": {
+          "count": 751909,
+          "percent": 95.15245850812754
+        },
+        "PaCO2": {
+          "count": 720927,
+          "percent": 91.23175338357282
+        },
+        "Phosphate": {
+          "count": 750319,
+          "percent": 94.95124744531552
+        },
+        "Platelets": {
+          "count": 738716,
+          "percent": 93.48291287814077
+        },
+        "Potassium": {
+          "count": 704379,
+          "percent": 89.13763975626887
+        },
+        "Resp": {
+          "count": 77258,
+          "percent": 9.776832887252203
+        },
+        "SBP": {
+          "count": 120201,
+          "percent": 15.211176705073935
+        },
+        "SaO2": {
+          "count": 751055,
+          "percent": 95.04438665426498
+        },
+        "Temp": {
+          "count": 523314,
+          "percent": 66.22425542415672
+        },
+        "TroponinI": {
+          "count": 789250,
+          "percent": 99.87788133609207
+        },
+        "Unit1": {
+          "count": 386165,
+          "percent": 48.8683459564802
+        },
+        "Unit2": {
+          "count": 386165,
+          "percent": 48.8683459564802
+        },
+        "WBC": {
+          "count": 730867,
+          "percent": 92.48963889574357
+        },
+        "pH": {
+          "count": 699600,
+          "percent": 88.53286763728859
+        }
+      },
+      "schema_mismatch_files": [],
+      "invalid_records": [],
+      "numeric_errors": {},
+      "empty_files": []
+    },
+    "training_setB": {
+      "files": 20000,
+      "readable_patients": 20000,
+      "empty_or_no_rows": 0,
+      "rows": 761995,
+      "positive_patients": 1142,
+      "positive_rows": 10780,
+      "label_rows": {
+        "0": 751215,
+        "1": 10780
+      },
+      "length_hours": {
+        "min": 8,
+        "median": 38,
+        "mean": 38.09975,
+        "max": 336
+      },
+      "missing": {
+        "AST": {
+          "count": 748632,
+          "percent": 98.24631395219129
+        },
+        "Alkalinephos": {
+          "count": 748586,
+          "percent": 98.24027716717302
+        },
+        "BUN": {
+          "count": 719903,
+          "percent": 94.47607923936509
+        },
+        "BaseExcess": {
+          "count": 760231,
+          "percent": 99.76850241799487
+        },
+        "Bilirubin_direct": {
+          "count": 760187,
+          "percent": 99.76272810189043
+        },
+        "Bilirubin_total": {
+          "count": 748547,
+          "percent": 98.23515902335318
+        },
+        "Calcium": {
+          "count": 709982,
+          "percent": 93.1741021922716
+        },
+        "Chloride": {
+          "count": 757306,
+          "percent": 99.38464163150677
+        },
+        "Creatinine": {
+          "count": 719866,
+          "percent": 94.47122356445908
+        },
+        "DBP": {
+          "count": 106257,
+          "percent": 13.944579688843103
+        },
+        "EtCO2": {
+          "count": 704359,
+          "percent": 92.43617084101602
+        },
+        "FiO2": {
+          "count": 744785,
+          "percent": 97.74145499642385
+        },
+        "Fibrinogen": {
+          "count": 757783,
+          "percent": 99.44724046745714
+        },
+        "Glucose": {
+          "count": 593135,
+          "percent": 77.8397496046562
+        },
+        "HCO3": {
+          "count": 760584,
+          "percent": 99.81482818128728
+        },
+        "HR": {
+          "count": 92210,
+          "percent": 12.101129272501788
+        },
+        "Hct": {
+          "count": 717620,
+          "percent": 94.17647097421899
+        },
+        "Hgb": {
+          "count": 717225,
+          "percent": 94.12463336373598
+        },
+        "Lactate": {
+          "count": 747692,
+          "percent": 98.12295356268741
+        },
+        "MAP": {
+          "count": 112412,
+          "percent": 14.752327771179601
+        },
+        "Magnesium": {
+          "count": 725525,
+          "percent": 95.21387935616376
+        },
+        "O2Sat": {
+          "count": 107657,
+          "percent": 14.128307928529715
+        },
+        "PTT": {
+          "count": 754602,
+          "percent": 99.02978365999778
+        },
+        "PaCO2": {
+          "count": 744982,
+          "percent": 97.7673081844369
+        },
+        "Phosphate": {
+          "count": 739590,
+          "percent": 97.05969199272961
+        },
+        "Platelets": {
+          "count": 721285,
+          "percent": 94.65744525882715
+        },
+        "Potassium": {
+          "count": 703306,
+          "percent": 92.2979809578803
+        },
+        "Resp": {
+          "count": 161077,
+          "percent": 21.138852617143158
+        },
+        "SBP": {
+          "count": 106064,
+          "percent": 13.919251438657733
+        },
+        "SaO2": {
+          "count": 747594,
+          "percent": 98.11009258590936
+        },
+        "Temp": {
+          "count": 503670,
+          "percent": 66.09885891639709
+        },
+        "TroponinI": {
+          "count": 748179,
+          "percent": 98.18686474320698
+        },
+        "Unit1": {
+          "count": 225795,
+          "percent": 29.63208420002756
+        },
+        "Unit2": {
+          "count": 225795,
+          "percent": 29.63208420002756
+        },
+        "WBC": {
+          "count": 721896,
+          "percent": 94.73762951200467
+        },
+        "pH": {
+          "count": 745037,
+          "percent": 97.77452607956745
+        }
+      },
+      "schema_mismatch_files": [],
+      "invalid_records": [],
+      "numeric_errors": {},
+      "empty_files": []
+    }
+  }
+}

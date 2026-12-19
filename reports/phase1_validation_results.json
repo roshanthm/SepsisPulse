@@ -1,0 +1,1937 @@
+{
+  "root": "/Users/pavanvanish/SepsisPulse/dataset/raw/challenge-2019-1.0.0/training",
+  "cohorts": {
+    "training_setA": {
+      "files": 20336,
+      "patients_read": 20336,
+      "rows": 790215,
+      "positive_patients": 1790,
+      "positive_rows": 17136,
+      "record_length_hours": {
+        "min": 8,
+        "median": 39,
+        "mean": 38.85793666404406,
+        "max": 336
+      },
+      "label_issues": [
+        {
+          "patient": "p000056",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000058",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000211",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000260",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000403",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000524",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000545",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000616",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p000728",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001118",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001178",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001272",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001384",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001433",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001466",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001625",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001912",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p001993",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002117",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002203",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002441",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002551",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002559",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002580",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002767",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002853",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p002872",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p003158",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p003161",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p003231",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p003233",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p003390",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p003936",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004132",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004158",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004164",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004326",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004426",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004433",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004827",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004896",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p004986",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005112",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005129",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005191",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005198",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005328",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005438",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005500",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005688",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005876",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005925",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p005987",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006046",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006214",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006368",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006462",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006468",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006476",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006791",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p006968",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007201",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007538",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007540",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007678",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007716",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007717",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007802",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007870",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007911",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007921",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p007987",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008135",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008205",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008255",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008323",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008337",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008554",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008680",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008706",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008710",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008737",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p008781",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009023",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009215",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009398",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009435",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009441",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009558",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009594",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009640",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009785",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p009972",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010058",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010157",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010209",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010236",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010377",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010461",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010652",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010665",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010686",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010778",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010880",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p010954",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011120",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011144",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011157",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011181",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011330",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011442",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011454",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011624",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011697",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011891",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p011901",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012042",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012138",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012541",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012732",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012775",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012784",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012786",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012889",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p012964",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013003",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013056",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013071",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013170",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013274",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013421",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013718",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013756",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013779",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p013818",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014019",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014032",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014113",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014120",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014329",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014542",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014674",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p014908",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015057",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015062",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015235",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015397",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015441",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015571",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015615",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015698",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p015762",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016101",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016161",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016343",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016363",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016388",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016427",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016444",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016695",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016720",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016754",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016762",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016769",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016797",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016854",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p016996",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017431",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017494",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017514",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017545",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017568",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017628",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017647",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017751",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017757",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p017826",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018035",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018158",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018261",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018278",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018360",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018692",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018767",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p018809",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019050",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019237",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019240",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019256",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019282",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019326",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019337",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019399",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019477",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019481",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019490",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019629",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019717",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019944",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p019997",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p020352",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p020553",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p020554",
+          "issue": "positive from first observed hour"
+        }
+      ],
+      "duplicate_observations": {},
+      "out_of_review_range_counts": {
+        "DBP": 13,
+        "Temp": 4,
+        "MAP": 94,
+        "Potassium": 1,
+        "BaseExcess": 1
+      },
+      "range_flag_examples": {
+        "DBP": [
+          {
+            "patient": "p000064",
+            "row": 2,
+            "value": 287.0
+          },
+          {
+            "patient": "p004339",
+            "row": 41,
+            "value": 211.0
+          },
+          {
+            "patient": "p005147",
+            "row": 15,
+            "value": 205.0
+          },
+          {
+            "patient": "p007690",
+            "row": 12,
+            "value": 268.0
+          },
+          {
+            "patient": "p008014",
+            "row": 40,
+            "value": 222.0
+          }
+        ],
+        "Temp": [
+          {
+            "patient": "p000372",
+            "row": 48,
+            "value": 23.6
+          },
+          {
+            "patient": "p002421",
+            "row": 6,
+            "value": 20.9
+          },
+          {
+            "patient": "p007620",
+            "row": 33,
+            "value": 21.0
+          },
+          {
+            "patient": "p019396",
+            "row": 36,
+            "value": 23.0
+          }
+        ],
+        "MAP": [
+          {
+            "patient": "p000378",
+            "row": 25,
+            "value": 294.0
+          },
+          {
+            "patient": "p000398",
+            "row": 26,
+            "value": 279.0
+          },
+          {
+            "patient": "p000398",
+            "row": 30,
+            "value": 251.0
+          },
+          {
+            "patient": "p000398",
+            "row": 31,
+            "value": 277.0
+          },
+          {
+            "patient": "p000398",
+            "row": 32,
+            "value": 275.0
+          }
+        ],
+        "Potassium": [
+          {
+            "patient": "p002470",
+            "row": 16,
+            "value": 27.5
+          }
+        ],
+        "BaseExcess": [
+          {
+            "patient": "p013461",
+            "row": 4,
+            "value": 100.0
+          }
+        ]
+      },
+      "sequence_summary": {
+        "positive_label_patients": 1790
+      }
+    },
+    "training_setB": {
+      "files": 20000,
+      "patients_read": 20000,
+      "rows": 761995,
+      "positive_patients": 1142,
+      "positive_rows": 10780,
+      "record_length_hours": {
+        "min": 8,
+        "median": 38,
+        "mean": 38.09975,
+        "max": 336
+      },
+      "label_issues": [
+        {
+          "patient": "p100055",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p100104",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p100125",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p100470",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p100645",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p100827",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p100882",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101072",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101177",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101337",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101449",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101539",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101588",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101598",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101624",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101685",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101708",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101785",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101843",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p101854",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102040",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102041",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102056",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102089",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102174",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102180",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102236",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102240",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102297",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102332",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102378",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102453",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102535",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102610",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102629",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p102879",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103124",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103150",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103180",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103197",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103265",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103297",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103361",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103554",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103586",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103643",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103860",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p103967",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104061",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104066",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104110",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104141",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104354",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104500",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104592",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104605",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104758",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p104801",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105355",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105440",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105452",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105456",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105499",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105670",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105732",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p105927",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106119",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106285",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106424",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106485",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106563",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106591",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106662",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106729",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106896",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p106933",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107137",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107255",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107340",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107461",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107549",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107604",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107707",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107844",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107857",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107860",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107869",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p107884",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108015",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108232",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108384",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108564",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108703",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108897",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108899",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p108974",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109176",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109185",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109380",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109516",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109559",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109592",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109630",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109736",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p109998",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110039",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110085",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110127",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110200",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110228",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110308",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110445",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110676",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110704",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110729",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110839",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110866",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110930",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p110991",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111206",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111466",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111478",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111483",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111695",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111699",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111809",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111849",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111854",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111860",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111890",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p111891",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p112315",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p112347",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p112509",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p112599",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p112802",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p112971",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113009",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113150",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113192",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113302",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113406",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113436",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113443",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113460",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113599",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113683",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113800",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113900",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113930",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113967",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p113976",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114239",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114255",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114460",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114730",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114858",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114941",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114945",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p114966",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115231",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115285",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115395",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115489",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115526",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115585",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115587",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115604",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115626",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115645",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115650",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115686",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115778",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115845",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p115876",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116171",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116349",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116503",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116780",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116813",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116873",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p116903",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117083",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117114",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117179",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117213",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117276",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117290",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117461",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117599",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117644",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117650",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117713",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117752",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117775",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117834",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p117893",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118155",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118166",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118230",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118286",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118298",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118385",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118431",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118445",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118721",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118844",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118859",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p118916",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119010",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119074",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119173",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119319",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119353",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119414",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119428",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119433",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119526",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119555",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119678",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119765",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119854",
+          "issue": "positive from first observed hour"
+        },
+        {
+          "patient": "p119872",
+          "issue": "positive from first observed hour"
+        }
+      ],
+      "duplicate_observations": {},
+      "out_of_review_range_counts": {
+        "MAP": 107,
+        "DBP": 90,
+        "FiO2": 3,
+        "Temp": 2
+      },
+      "range_flag_examples": {
+        "MAP": [
+          {
+            "patient": "p100130",
+            "row": 36,
+            "value": 256.0
+          },
+          {
+            "patient": "p100785",
+            "row": 110,
+            "value": 275.0
+          },
+          {
+            "patient": "p100904",
+            "row": 2,
+            "value": 280.0
+          },
+          {
+            "patient": "p100904",
+            "row": 3,
+            "value": 280.0
+          },
+          {
+            "patient": "p101112",
+            "row": 46,
+            "value": 276.0
+          }
+        ],
+        "DBP": [
+          {
+            "patient": "p100785",
+            "row": 110,
+            "value": 272.0
+          },
+          {
+            "patient": "p100979",
+            "row": 29,
+            "value": 218.0
+          },
+          {
+            "patient": "p101230",
+            "row": 29,
+            "value": 291.0
+          },
+          {
+            "patient": "p101230",
+            "row": 30,
+            "value": 288.0
+          },
+          {
+            "patient": "p101230",
+            "row": 31,
+            "value": 293.0
+          }
+        ],
+        "FiO2": [
+          {
+            "patient": "p105122",
+            "row": 91,
+            "value": -50.0
+          },
+          {
+            "patient": "p107096",
+            "row": 2,
+            "value": 4000.0
+          },
+          {
+            "patient": "p111922",
+            "row": 41,
+            "value": -50.0
+          }
+        ],
+        "Temp": [
+          {
+            "patient": "p109268",
+            "row": 22,
+            "value": 50.0
+          },
+          {
+            "patient": "p109866",
+            "row": 43,
+            "value": 50.0
+          }
+        ]
+      },
+      "sequence_summary": {
+        "positive_label_patients": 1142
+      }
+    }
+  }
+}
