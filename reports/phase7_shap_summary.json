@@ -1,0 +1,234 @@
+{
+  "sample_size": 2000,
+  "sample_positive_rows": 500,
+  "sample_negative_rows": 1500,
+  "feature_count": 131,
+  "base_value_margin": -1.2053,
+  "top_20_features": [
+    {
+      "feature": "FiO2_hours_since_obs",
+      "mean_abs_shap": 0.4185,
+      "mean_shap": 0.0476,
+      "category": "Missingness & Staleness"
+    },
+    {
+      "feature": "HospAdmTime",
+      "mean_abs_shap": 0.2834,
+      "mean_shap": 0.0424,
+      "category": "Demographics & Admin"
+    },
+    {
+      "feature": "Bilirubin_total_hours_since_obs",
+      "mean_abs_shap": 0.2663,
+      "mean_shap": 0.0587,
+      "category": "Missingness & Staleness"
+    },
+    {
+      "feature": "Unit1",
+      "mean_abs_shap": 0.2159,
+      "mean_shap": 0.0155,
+      "category": "Demographics & Admin"
+    },
+    {
+      "feature": "Lactate_hours_since_obs",
+      "mean_abs_shap": 0.212,
+      "mean_shap": 0.0196,
+      "category": "Missingness & Staleness"
+    },
+    {
+      "feature": "Resp_roll12_mean",
+      "mean_abs_shap": 0.1511,
+      "mean_shap": 0.0172,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "Temp_roll6_max",
+      "mean_abs_shap": 0.1359,
+      "mean_shap": 0.0169,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "SBP_roll12_mean",
+      "mean_abs_shap": 0.0864,
+      "mean_shap": 0.0123,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "HR_roll3_mean",
+      "mean_abs_shap": 0.0843,
+      "mean_shap": 0.0115,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "Temp_roll12_mean",
+      "mean_abs_shap": 0.0779,
+      "mean_shap": 0.0196,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "HR_roll6_max",
+      "mean_abs_shap": 0.0772,
+      "mean_shap": 0.0072,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "pH_hours_since_obs",
+      "mean_abs_shap": 0.0767,
+      "mean_shap": 0.0174,
+      "category": "Missingness & Staleness"
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.0696,
+      "mean_shap": 0.0022,
+      "category": "Demographics & Admin"
+    },
+    {
+      "feature": "MAP_roll6_min",
+      "mean_abs_shap": 0.0685,
+      "mean_shap": -0.0061,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "EtCO2",
+      "mean_abs_shap": 0.0589,
+      "mean_shap": 0.0106,
+      "category": "Current Vitals"
+    },
+    {
+      "feature": "Hgb_hours_since_obs",
+      "mean_abs_shap": 0.0567,
+      "mean_shap": 0.0027,
+      "category": "Missingness & Staleness"
+    },
+    {
+      "feature": "O2Sat_roll6_min",
+      "mean_abs_shap": 0.0516,
+      "mean_shap": 0.0067,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "O2Sat_roll12_mean",
+      "mean_abs_shap": 0.0481,
+      "mean_shap": 0.0096,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "SBP_roll6_min",
+      "mean_abs_shap": 0.0453,
+      "mean_shap": -0.0009,
+      "category": "Vital Trends & Rolling"
+    },
+    {
+      "feature": "Temp_roll3_mean",
+      "mean_abs_shap": 0.0423,
+      "mean_shap": 0.0102,
+      "category": "Vital Trends & Rolling"
+    }
+  ],
+  "category_importance": [
+    {
+      "category": "Vital Trends & Rolling",
+      "total_mean_abs_shap": 1.4781
+    },
+    {
+      "category": "Missingness & Staleness",
+      "total_mean_abs_shap": 1.1674
+    },
+    {
+      "category": "Demographics & Admin",
+      "total_mean_abs_shap": 0.624
+    },
+    {
+      "category": "Current Vitals",
+      "total_mean_abs_shap": 0.1148
+    },
+    {
+      "category": "Current Labs",
+      "total_mean_abs_shap": 0.0422
+    }
+  ],
+  "local_examples": [
+    {
+      "example_id": "HighRisk_Example",
+      "iculos": 139,
+      "sepsis_label": 1,
+      "raw_model_score": 0.9242,
+      "raw_margin": 2.5007,
+      "base_value_margin": -1.2053,
+      "top_5_features": [
+        {
+          "feature": "FiO2_hours_since_obs",
+          "value": 61.0,
+          "shap_value": 1.1441,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "Lactate_hours_since_obs",
+          "value": 124.0,
+          "shap_value": 0.9674,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "DBP_hours_since_obs",
+          "value": 60.0,
+          "shap_value": 0.2102,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "SBP_roll12_mean",
+          "value": null,
+          "shap_value": 0.1906,
+          "direction": "increases_risk"
+        },
+        {
+          "feature": "HR_roll6_max",
+          "value": null,
+          "shap_value": 0.1464,
+          "direction": "increases_risk"
+        }
+      ]
+    },
+    {
+      "example_id": "LowRisk_Example",
+      "iculos": 20,
+      "sepsis_label": 0,
+      "raw_model_score": 0.0134,
+      "raw_margin": -4.3023,
+      "base_value_margin": -1.2053,
+      "top_5_features": [
+        {
+          "feature": "HospAdmTime",
+          "value": -4.11,
+          "shap_value": -0.6926,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "FiO2_hours_since_obs",
+          "value": null,
+          "shap_value": -0.3485,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "Lactate_hours_since_obs",
+          "value": null,
+          "shap_value": -0.21,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "MAP_roll6_min",
+          "value": 118.0,
+          "shap_value": -0.191,
+          "direction": "decreases_risk"
+        },
+        {
+          "feature": "MAP_roll12_mean",
+          "value": 129.5,
+          "shap_value": -0.1684,
+          "direction": "decreases_risk"
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 15.88
+}
