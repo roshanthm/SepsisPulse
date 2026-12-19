@@ -1,70 +1,67 @@
 # SepsisPulse
 
-An AI-powered patient monitoring and early-warning research platform built on the PhysioNet 2019 Sepsis Prediction Challenge dataset (~40,336 ICU patient records across Training Set A and B).
+**SepsisPulse** is an AI-powered ICU patient monitoring and early sepsis risk-estimation research platform built on the PhysioNet/Computing in Cardiology Challenge 2019 dataset.
 
-## Main Objectives
+---
 
-- Develop and evaluate early sepsis risk prediction models using clinical time-series data.
-- Provide explainable risk insights (SHAP) to support clinical decision-making research.
-- Support both frequent (ICU/hospitalized) and periodic (general check-up) monitoring workflows.
+## Objectives
 
-## Monitoring Scenarios
+- Estimate hourly sepsis risk from physiological time-series measurements using strictly causal features.
+- Evaluate early-warning performance beyond row-level classification (warning-window sensitivity, lead time, and false alarms per patient-day).
+- Support future explainable clinical decision-support research (SHAP) and chronological patient replay.
 
-- **Frequent Monitoring:** Hospitalized and ICU patients, using frequently recorded measurements to estimate sepsis risk.
-- **Periodic Monitoring:** General patients who visit hospitals for regular check-ups, allowing historical measurements to be compared across visits.
+## Main Capabilities (Current)
+
+- **Incremental Preprocessing:** Streams `40,336` `.psv` patient stays (`1,552,210` hourly rows), preserving `NaN` values, `ICULOS` chronology, and `SepsisLabel` integrity.
+- **Causal Time-Series Feature Engineering:** Generates `92` leakage-free features (`131` total predictors) capturing rolling baselines (`3h`/`6h`/`12h`), short-term trends, missingness indicators, and observation staleness.
+- **Patient-Level LightGBM Baseline:** Trained with patient-stratified splitting (`70/15/15`), class-imbalance weighting (`scale_pos_weight`), and validation-AUC early stopping (`AUROC 0.8180` on untouched test set).
+- **Early-Warning & Warning-Window Evaluation:** Measures patient-level detection, `6h`/`12h`/`24h`/`48h` pre-onset window sensitivity, and false-alarm episodes per patient-day with cooldown grouping.
+
+## System Architecture
+
+See [`docs/architecture.md`](docs/architecture.md) and [`docs/methodology.md`](docs/methodology.md) for detailed pipeline diagrams and methodology.
 
 ## Technology Stack
 
-- **ML & Data:** Python, Pandas, NumPy, LightGBM, Scikit-learn, SHAP
-- **Backend:** FastAPI, Uvicorn, Pydantic
-- **Frontend:** React + TypeScript *(planned)*
-- **Database:** SQLite initially, with PostgreSQL as a possible later option *(planned)*
+- **ML & Data:** Python, Pandas, NumPy, LightGBM, Scikit-learn
+- **Testing & CI:** Pytest, GitHub Actions
+- **Planned:** SHAP (explainability), FastAPI (backend), React + TypeScript (frontend), SQLite/PostgreSQL
 
-## Project Structure
+## Repository Structure
 
 ```text
 SepsisPulse/
-├── dataset/
-│   ├── raw/                  # PhysioNet 2019 data (excluded from Git)
-│   └── processed/            # Processed datasets (excluded from Git)
-├── notebooks/                # Exploratory analysis and experiments
+├── .github/workflows/        # CI workflow (pytest)
+├── docs/                     # Architecture and methodology documentation
+├── models/                   # Saved LightGBM model and metadata
+├── reports/                  # Phase 2–6.1 exploration, audit, and evaluation reports
 ├── src/
-│   ├── data/                 # Data loading and ingestion
-│   ├── features/             # Feature engineering
-│   ├── models/               # Model training and inference
-│   ├── evaluation/           # Metrics and validation
-│   └── explainability/       # SHAP and interpretability
-├── backend/                  # FastAPI backend (planned)
-├── frontend/                 # React + TypeScript frontend (planned)
-├── models/                   # Saved model artifacts
-├── reports/
-│   └── dataset_feasibility_report.md
-├── tests/                    # Automated tests
-├── requirements.txt
+│   ├── data/                 # Incremental preprocessing pipeline
+│   ├── features/             # Causal time-series feature engineering
+│   ├── models/               # LightGBM training and evaluation
+│   ├── evaluation/           # Patient-level, lead-time, and warning-window evaluation
+│   └── explainability/       # Planned (SHAP)
+├── tests/                    # Automated unit and reconciliation tests
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-## Environment Setup
+## Dataset & Limitations
 
-1. Create and activate the virtual environment:
+- **Dataset:** PhysioNet 2019 Sepsis Prediction Challenge (`training_setA`: `20,336` patients; `training_setB`: `20,000` patients). Raw and processed datasets are excluded from Git via `.gitignore`.
+- **Limitations:** ICU-only population; high hourly lab missingness (>82%–99%); `first_pos_iculos + 6` is a challenge-derived onset reference rather than an independently verified clinical timestamp; predicted probabilities are uncalibrated due to `scale_pos_weight`. **Not clinically validated.**
+
+## Current Development Status
+
+- **Phases 1–6.1 Complete:** Environment setup, dataset exploration & label audit, incremental preprocessing, causal feature engineering, LightGBM baseline training, and early-warning/warning-window evaluation.
+- **Planned (Phase 7+):** SHAP explainability, FastAPI backend, and React + TypeScript frontend.
+
+## Setup Instructions
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-2. Install dependencies:
-
-```powershell
 pip install -r requirements.txt
+pytest -v -k "not reconciliation"
 ```
-
-3. Dataset setup:
-
-The raw dataset (40,336 `.psv` files) is excluded from Git. Training Set A and Training Set B are placed under `dataset/raw/`.
-
-## Current Development Status
-
-- **Phase 1 (Project Foundation & Environment Setup):** Complete. Directory structure, Python virtual environment (`.venv`), core dependencies, and project documentation are set up.
-- ML model training, API endpoints, clinical validation, and frontend pages are not yet implemented.
