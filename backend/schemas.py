@@ -122,3 +122,38 @@ class PatientListResponse(BaseModel):
 class StoredPredictOptions(BaseModel):
     include_shap: bool = False
     top_k_shap: int = Field(default=5, ge=1, le=20)
+
+
+class AlertPolicyResponse(BaseModel):
+    threshold: float
+    cooldown_hours: int
+    consecutive_hours: int
+    policy_version: str
+    is_experimental: bool
+    notes: str
+
+
+class EvaluateAlertsRequest(BaseModel):
+    threshold: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    cooldown_hours: Optional[int] = Field(default=None, ge=0)
+    consecutive_hours: Optional[int] = Field(default=None, ge=1)
+    policy_version: Optional[str] = None
+
+
+class AlertResponse(BaseModel):
+    alert_id: str
+    patient_id: str
+    trigger_iculos: int
+    trigger_score: float
+    threshold: float
+    policy_version: str
+    status: str
+    created_at: str
+    acknowledged_at: Optional[str] = None
+    resolved_at: Optional[str] = None
+    prediction_id: Optional[int] = None
+    explanation_ref: Optional[str] = None
+
+
+class AlertListResponse(BaseModel):
+    alerts: list[AlertResponse]

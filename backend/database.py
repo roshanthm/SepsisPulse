@@ -82,6 +82,28 @@ class PatientStorage:
 
                 CREATE INDEX IF NOT EXISTS idx_pred_patient_iculos
                     ON predictions(patient_id, ICULOS);
+
+                CREATE TABLE IF NOT EXISTS alerts (
+                    alert_id TEXT PRIMARY KEY,
+                    patient_id TEXT NOT NULL REFERENCES patients(patient_id) ON DELETE CASCADE,
+                    trigger_iculos INTEGER NOT NULL CHECK (trigger_iculos >= 1),
+                    trigger_score REAL NOT NULL,
+                    threshold REAL NOT NULL,
+                    policy_version TEXT NOT NULL,
+                    status TEXT NOT NULL CHECK (status IN ('Active', 'Acknowledged', 'Resolved')),
+                    created_at TEXT NOT NULL,
+                    acknowledged_at TEXT,
+                    resolved_at TEXT,
+                    prediction_id INTEGER REFERENCES predictions(prediction_id) ON DELETE SET NULL,
+                    explanation_ref TEXT,
+                    UNIQUE(patient_id, trigger_iculos, policy_version)
+                );
+
+                CREATE INDEX IF NOT EXISTS idx_alerts_patient_status
+                    ON alerts(patient_id, status);
+
+                CREATE INDEX IF NOT EXISTS idx_alerts_status_created
+                    ON alerts(status, created_at);
                 """
             )
 
@@ -173,3 +195,92 @@ class PatientStorage:
                 (patient_id,),
             ).fetchall()
             return [dict(r) for r in rows]
+
+    def get_alert(self, alert_id: str) -> dict[str, Any] | None:
+        with self.transaction() as conn:
+            row = conn.execute(
+                "SELECT * FROM alerts WHERE alert_id = ?", (alert_id,)
+            ).fetchone()
+        return dict(row) if row else None
+
+    def list_patient_alerts(
+        self, patient_id: str, status: str | None = None
+    ) -> list[dict[str, Any]]:
+        query = "SELECT * FROM alerts WHERE patient_id = ?"
+        params: list[Any] = [patient_id]
+        if status is not None:
+            query += " AND status = ?"
+            params.append(status)
+        query += " ORDER BY trigger_iculos ASC, created_at ASC"
+        with self.transaction() as conn:
+            rows = conn.execute(query, tuple(params)).fetchall()
+        return [dict(r) for r in rows]
+
+    def list_alerts(
+        self,
+        status: str | None = None,
+        patient_id: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> list[dict[str, Any]]:
+        query = "SELECT * FROM alerts WHERE 1=1"
+        params: list[Any] = []
+        if status is not None:
+            query += " AND status = ?"
+            params.append(status)
+        if patient_id is not None:
+            query += " AND patient_id = ?"
+            params.append(patient_id)
+        query += " ORDER BY created_at DESC LIMIT ? OFFSET ?"
+        params.extend([limit, offset])
+        with self.transaction() as conn:
+            rows = conn.execute(query, tuple(params)).fetchall()
+        return [dict(r) for r in rows]
+
+    def acknowledge_alert(
+        self, alert_id: str, patient_id: str | None = None
+    ) -> dict[str, Any]:
+        now = datetime.now(timezone.utc).isoformat()
+        with self.transaction() as conn:
+            row = conn.execute(
+                "SELECT * FROM alerts WHERE alert_id = ?", (alert_id,)
+            ).fetchone()
+            if row is None:
+                raise KeyError(f"Alert not found: {alert_id}")
+            if patient_id is not None and row["patient_id"] != patient_id:
+                raise KeyError(f"Alert {alert_id} does not belong to patient {patient_id}")
+            if row["status"] != "Active":
+                raise ValueError(
+                    f"Cannot acknowledge alert in status '{row['status']}'"
+                )
+            conn.execute(
+                "UPDATE alerts SET status = 'Acknowledged', acknowledged_at = ? WHERE alert_id = ?",
+                (now, alert_id),
+            )
+            updated = conn.execute(
+                "SELECT * FROM alerts WHERE alert_id = ?", (alert_id,)
+            ).fetchone()
+        return dict(updated)
+
+    def resolve_alert(
+        self, alert_id: str, patient_id: str | None = None
+    ) -> dict[str, Any]:
+        now = datetime.now(timezone.utc).isoformat()
+        with self.transaction() as conn:
+            row = conn.execute(
+                "SELECT * FROM alerts WHERE alert_id = ?", (alert_id,)
+            ).fetchone()
+            if row is None:
+                raise KeyError(f"Alert not found: {alert_id}")
+            if patient_id is not None and row["patient_id"] != patient_id:
+                raise KeyError(f"Alert {alert_id} does not belong to patient {patient_id}")
+            if row["status"] == "Resolved":
+                raise ValueError("Alert is already Resolved")
+            conn.execute(
+                "UPDATE alerts SET status = 'Resolved', resolved_at = ? WHERE alert_id = ?",
+                (now, alert_id),
+            )
+            updated = conn.execute(
+                "SELECT * FROM alerts WHERE alert_id = ?", (alert_id,)
+            ).fetchone()
+        return dict(updated)

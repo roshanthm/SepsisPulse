@@ -9,11 +9,15 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.database import DEFAULT_DB_PATH, OBSERVATION_COLS, PatientStorage
 from backend.schemas import (
+    AlertListResponse,
+    AlertPolicyResponse,
+    AlertResponse,
+    EvaluateAlertsRequest,
     HealthResponse,
     HourlyObservation,
     PatientCreateRequest,
@@ -24,6 +28,7 @@ from backend.schemas import (
     ReplayResponse,
     StoredPredictOptions,
 )
+from src.alerts.alert_engine import AlertPolicy, evaluate_patient_alerts
 from src.models.predict import INPUT_COLUMNS, SepsisPredictor
 
 
@@ -266,3 +271,106 @@ def replay(req: PredictRequest) -> ReplayResponse:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return ReplayResponse(trajectory=[PredictionResponse(**r) for r in res])
+
+
+@app.get("/alerts/policy", response_model=AlertPolicyResponse)
+def get_alert_policy() -> AlertPolicyResponse:
+    policy = AlertPolicy()
+    return AlertPolicyResponse(
+        threshold=policy.threshold,
+        cooldown_hours=policy.cooldown_hours,
+        consecutive_hours=policy.consecutive_hours,
+        policy_version=policy.policy_version,
+        is_experimental=policy.is_experimental,
+        notes=policy.notes,
+    )
+
+
+@app.get("/alerts", response_model=AlertListResponse)
+def list_all_alerts(
+    status: str | None = Query(default=None, pattern="^(Active|Acknowledged|Resolved)$"),
+    patient_id: str | None = Query(default=None),
+    limit: int = Query(default=50, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
+) -> AlertListResponse:
+    storage = _get_storage()
+    alerts = storage.list_alerts(
+        status=status, patient_id=patient_id, limit=limit, offset=offset
+    )
+    return AlertListResponse(alerts=[AlertResponse(**a) for a in alerts])
+
+
+@app.get("/patients/{patient_id}/alerts", response_model=AlertListResponse)
+def list_patient_alerts_endpoint(
+    patient_id: str,
+    status: str | None = Query(default=None, pattern="^(Active|Acknowledged|Resolved)$"),
+) -> AlertListResponse:
+    storage = _get_storage()
+    if storage.get_patient(patient_id) is None:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    alerts = storage.list_patient_alerts(patient_id, status=status)
+    return AlertListResponse(alerts=[AlertResponse(**a) for a in alerts])
+
+
+@app.post("/patients/{patient_id}/alerts/evaluate", response_model=AlertListResponse)
+def evaluate_patient_alerts_endpoint(
+    patient_id: str, req: EvaluateAlertsRequest = EvaluateAlertsRequest()
+) -> AlertListResponse:
+    storage = _get_storage()
+    if storage.get_patient(patient_id) is None:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    default_policy = AlertPolicy()
+    policy = AlertPolicy(
+        threshold=req.threshold if req.threshold is not None else default_policy.threshold,
+        cooldown_hours=(
+            req.cooldown_hours
+            if req.cooldown_hours is not None
+            else default_policy.cooldown_hours
+        ),
+        consecutive_hours=(
+            req.consecutive_hours
+            if req.consecutive_hours is not None
+            else default_policy.consecutive_hours
+        ),
+        policy_version=(
+            req.policy_version
+            if req.policy_version is not None
+            else default_policy.policy_version
+        ),
+    )
+    alerts = evaluate_patient_alerts(storage, patient_id, policy=policy)
+    return AlertListResponse(alerts=[AlertResponse(**a) for a in alerts])
+
+
+@app.post(
+    "/patients/{patient_id}/alerts/{alert_id}/acknowledge",
+    response_model=AlertResponse,
+)
+def acknowledge_patient_alert(patient_id: str, alert_id: str) -> AlertResponse:
+    storage = _get_storage()
+    if storage.get_patient(patient_id) is None:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    try:
+        updated = storage.acknowledge_alert(alert_id, patient_id=patient_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return AlertResponse(**updated)
+
+
+@app.post(
+    "/patients/{patient_id}/alerts/{alert_id}/resolve",
+    response_model=AlertResponse,
+)
+def resolve_patient_alert(patient_id: str, alert_id: str) -> AlertResponse:
+    storage = _get_storage()
+    if storage.get_patient(patient_id) is None:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    try:
+        updated = storage.resolve_alert(alert_id, patient_id=patient_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return AlertResponse(**updated)
