@@ -10,6 +10,7 @@ from typing import Any
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.database import DEFAULT_DB_PATH, OBSERVATION_COLS, PatientStorage
 from backend.schemas import (
@@ -70,6 +71,17 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="SepsisPulse Inference API", version="0.1.0", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def _get_predictor() -> SepsisPredictor:
