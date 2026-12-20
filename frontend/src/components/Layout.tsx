@@ -1,4 +1,4 @@
-import { Activity, Bell, LayoutDashboard, Users } from "lucide-react";
+import { Activity, Bell, Database, LayoutDashboard, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { api, type HealthResponse } from "../api/client";
@@ -60,6 +60,10 @@ export function Layout() {
             <NavLink to="/alerts" className={navClass}>
               <Bell className="h-4 w-4" />
               Alert Management
+            </NavLink>
+            <NavLink to="/physionet" className={navClass}>
+              <Database className="h-4 w-4" />
+              PhysioNet 2019
             </NavLink>
           </nav>
         </div>

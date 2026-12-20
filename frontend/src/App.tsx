@@ -4,6 +4,7 @@ import { AlertManagement } from "./pages/AlertManagement";
 import { CommandCenter } from "./pages/CommandCenter";
 import { PatientDetail } from "./pages/PatientDetail";
 import { PatientManagement } from "./pages/PatientManagement";
+import { PhysioNetExplorer } from "./pages/PhysioNetExplorer";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/patients" element={<PatientManagement />} />
           <Route path="/patients/:patientId" element={<PatientDetail />} />
           <Route path="/alerts" element={<AlertManagement />} />
+          <Route path="/physionet" element={<PhysioNetExplorer />} />
         </Route>
       </Routes>
     </BrowserRouter>

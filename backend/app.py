@@ -13,6 +13,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.database import DEFAULT_DB_PATH, OBSERVATION_COLS, PatientStorage
+from backend.physionet import list_physionet_patients, load_physionet_patient
 from backend.schemas import (
     AlertListResponse,
     AlertPolicyResponse,
@@ -359,6 +360,55 @@ def acknowledge_patient_alert(patient_id: str, alert_id: str) -> AlertResponse:
     return AlertResponse(**updated)
 
 
+@app.get("/physionet/patients")
+def get_physionet_patients(
+    search: str | None = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> dict[str, Any]:
+    try:
+        total, patients = list_physionet_patients(search=search, limit=limit, offset=offset)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"total": total, "patients": patients}
+
+
+@app.get("/physionet/patients/{patient_id}")
+def get_physionet_patient_detail(patient_id: str) -> dict[str, Any]:
+    try:
+        return load_physionet_patient(patient_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/physionet/patients/{patient_id}/replay", response_model=ReplayResponse)
+def replay_physionet_patient(
+    patient_id: str, opts: StoredPredictOptions = StoredPredictOptions()
+) -> ReplayResponse:
+    try:
+        data = load_physionet_patient(patient_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    import pandas as pd
+
+    predictor = _get_predictor()
+    df_obs = pd.DataFrame(data["observations"]).apply(pd.to_numeric, errors="coerce")
+    try:
+        traj = predictor.replay_patient(
+            df_obs,
+            include_shap=opts.include_shap,
+            top_k_shap=opts.top_k_shap,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return ReplayResponse(trajectory=[PredictionResponse(**r) for r in traj])
+
+
 @app.post(
     "/patients/{patient_id}/alerts/{alert_id}/resolve",
     response_model=AlertResponse,
@@ -374,3 +424,52 @@ def resolve_patient_alert(patient_id: str, alert_id: str) -> AlertResponse:
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     return AlertResponse(**updated)
+
+
+@app.get("/physionet/patients")
+def get_physionet_patients(
+    search: str | None = Query(default=None),
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+) -> dict[str, Any]:
+    try:
+        total, patients = list_physionet_patients(search=search, limit=limit, offset=offset)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    return {"total": total, "patients": patients}
+
+
+@app.get("/physionet/patients/{patient_id}")
+def get_physionet_patient_detail(patient_id: str) -> dict[str, Any]:
+    try:
+        return load_physionet_patient(patient_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@app.post("/physionet/patients/{patient_id}/replay", response_model=ReplayResponse)
+def replay_physionet_patient(
+    patient_id: str, opts: StoredPredictOptions = StoredPredictOptions()
+) -> ReplayResponse:
+    try:
+        data = load_physionet_patient(patient_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    import pandas as pd
+
+    predictor = _get_predictor()
+    df_obs = pd.DataFrame(data["observations"]).apply(pd.to_numeric, errors="coerce")
+    try:
+        traj = predictor.replay_patient(
+            df_obs,
+            include_shap=opts.include_shap,
+            top_k_shap=opts.top_k_shap,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return ReplayResponse(trajectory=[PredictionResponse(**r) for r in traj])

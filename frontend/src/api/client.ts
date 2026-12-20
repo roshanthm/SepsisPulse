@@ -76,6 +76,23 @@ export interface AlertRecord {
   explanation_ref?: string | null;
 }
 
+export interface PhysioNetPatientSummary {
+  patient_id: string;
+  cohort: string;
+  row_count: number;
+  missing_cells: number;
+  missing_pct: number;
+  source: string;
+}
+
+export interface PhysioNetPatientDetail {
+  patient_id: string;
+  cohort: string;
+  row_count: number;
+  source: string;
+  observations: ObservationRecord[];
+}
+
 class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -165,5 +182,22 @@ export const api = {
     request<AlertRecord>(
       `/patients/${encodeURIComponent(patientId)}/alerts/${encodeURIComponent(alertId)}/resolve`,
       { method: "POST" }
+    ),
+  listPhysionetPatients: (params?: { search?: string; limit?: number; offset?: number }) => {
+    const qs = new URLSearchParams();
+    if (params?.search) qs.set("search", params.search);
+    if (params?.limit !== undefined) qs.set("limit", String(params.limit));
+    if (params?.offset !== undefined) qs.set("offset", String(params.offset));
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return request<{ total: number; patients: PhysioNetPatientSummary[] }>(
+      `/physionet/patients${suffix}`
+    );
+  },
+  getPhysionetPatient: (patientId: string) =>
+    request<PhysioNetPatientDetail>(`/physionet/patients/${encodeURIComponent(patientId)}`),
+  replayPhysionetPatient: (patientId: string) =>
+    request<{ trajectory: PredictionResult[] }>(
+      `/physionet/patients/${encodeURIComponent(patientId)}/replay`,
+      { method: "POST", body: JSON.stringify({ include_shap: false }) }
     ),
 };
