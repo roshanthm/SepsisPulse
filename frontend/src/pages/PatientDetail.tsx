@@ -8,6 +8,7 @@ import {
   type PredictionResult,
 } from "../api/client";
 import { ClinicalTimeline, VITAL_CONFIGS } from "../components/ClinicalTimeline";
+import { RiskTrajectory } from "../components/RiskTrajectory";
 
 const LAB_COLUMNS = ["Lactate", "WBC", "Creatinine", "Platelets", "Glucose"] as const;
 
@@ -20,6 +21,8 @@ export function PatientDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
+  const [replayLoading, setReplayLoading] = useState(false);
+  const [replayError, setReplayError] = useState<string | null>(null);
   const [sortAsc, setSortAsc] = useState(true);
 
   const [iculos, setIculos] = useState("1");
@@ -131,16 +134,16 @@ export function PatientDetail() {
   };
 
   const handleReplay = async () => {
-    if (!patientId) return;
-    setActionBusy(true);
-    setError(null);
+    if (!patientId || replayLoading) return;
+    setReplayLoading(true);
+    setReplayError(null);
     try {
       const res = await api.replayPatient(patientId, false);
       setTrajectory(res.trajectory);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Replay failed");
+      setReplayError(err instanceof Error ? err.message : "Replay failed");
     } finally {
-      setActionBusy(false);
+      setReplayLoading(false);
     }
   };
 
@@ -259,6 +262,15 @@ export function PatientDetail() {
         </div>
       </div>
 
+      {/* Risk Trajectory */}
+      <RiskTrajectory
+        trajectory={trajectory}
+        loading={replayLoading}
+        error={replayError}
+        onRunReplay={handleReplay}
+        canReplay={observations.length > 0}
+      />
+
       {/* Historical Measurement Timeline */}
       <ClinicalTimeline observations={observations} />
 
@@ -295,25 +307,6 @@ export function PatientDetail() {
               </div>
             </div>
           )}
-        </div>
-      )}
-
-      {trajectory.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-2">
-          <h2 className="text-sm font-semibold text-slate-900">Causal Replay Trajectory</h2>
-          <div className="flex flex-wrap gap-2">
-            {trajectory.map((t) => (
-              <div
-                key={t.iculos}
-                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs"
-              >
-                <span className="text-slate-500">Hr {t.iculos}: </span>
-                <span className="font-semibold text-slate-900">
-                  {t.uncalibrated_model_score.toFixed(4)}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       )}
 
