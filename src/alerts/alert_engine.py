@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import sqlite3
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -41,6 +42,19 @@ class AlertPolicy:
             raise ValueError("consecutive_hours must be >= 1")
 
 
+def _parse_valid_score(raw: Any) -> float | None:
+    """Return finite float in [0.0, 1.0], or None if invalid/missing."""
+    if raw is None or isinstance(raw, bool):
+        return None
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(val) or not (0.0 <= val <= 1.0):
+        return None
+    return val
+
+
 def evaluate_patient_alerts(
     storage: PatientStorage,
     patient_id: str,
@@ -60,13 +74,27 @@ def evaluate_patient_alerts(
     if not raw_preds:
         return storage.list_patient_alerts(patient_id)
 
-    # Deduplicate by ICULOS, keeping the latest prediction_id for each hour
-    by_hour: dict[int, dict[str, Any]] = {}
+    # Deduplicate by ICULOS deterministically (latest prediction_id wins) and skip invalid scores/ICULOS
+    by_hour: dict[int, tuple[int, float, dict[str, Any]]] = {}
     for p in raw_preds:
-        score = p.get("score_value")
-        if score is None or math.isnan(float(score)):
+        raw_iculos = p.get("ICULOS")
+        if raw_iculos is None or isinstance(raw_iculos, bool):
             continue
-        by_hour[int(p["ICULOS"])] = p
+        try:
+            hour = int(raw_iculos)
+        except (TypeError, ValueError):
+            continue
+        if hour < 1:
+            continue
+
+        score = _parse_valid_score(p.get("score_value"))
+        if score is None:
+            continue
+
+        pred_id = int(p.get("prediction_id") or 0)
+        prev = by_hour.get(hour)
+        if prev is None or pred_id >= prev[0]:
+            by_hour[hour] = (pred_id, score, p)
 
     sorted_hours = sorted(by_hour.keys())
     existing_alerts = storage.list_patient_alerts(patient_id)
@@ -86,8 +114,7 @@ def evaluate_patient_alerts(
     new_alerts: list[tuple[Any, ...]] = []
 
     for hour in sorted_hours:
-        pred = by_hour[hour]
-        score = float(pred["score_value"])
+        _, score, pred = by_hour[hour]
 
         if score >= policy.threshold:
             if prev_hour is not None and hour == prev_hour + 1:
@@ -133,17 +160,20 @@ def evaluate_patient_alerts(
         last_trigger_iculos = hour
 
     if new_alerts:
-        with storage.transaction() as conn:
-            conn.executemany(
-                """
-                INSERT INTO alerts (
-                    alert_id, patient_id, trigger_iculos, trigger_score,
-                    threshold, policy_version, status, created_at,
-                    acknowledged_at, resolved_at, prediction_id, explanation_ref
+        try:
+            with storage.transaction() as conn:
+                conn.executemany(
+                    """
+                    INSERT OR IGNORE INTO alerts (
+                        alert_id, patient_id, trigger_iculos, trigger_score,
+                        threshold, policy_version, status, created_at,
+                        acknowledged_at, resolved_at, prediction_id, explanation_ref
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    new_alerts,
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                new_alerts,
-            )
+        except sqlite3.IntegrityError:
+            pass
 
     return storage.list_patient_alerts(patient_id)
