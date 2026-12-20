@@ -52,6 +52,30 @@ export interface ObservationRecord {
   [key: string]: number | null | undefined;
 }
 
+export interface AlertPolicy {
+  threshold: number;
+  cooldown_hours: number;
+  consecutive_hours: number;
+  policy_version: string;
+  is_experimental: boolean;
+  notes: string;
+}
+
+export interface AlertRecord {
+  alert_id: string;
+  patient_id: string;
+  trigger_iculos: number;
+  trigger_score: number;
+  threshold: number;
+  policy_version: string;
+  status: "Active" | "Acknowledged" | "Resolved";
+  created_at: string;
+  acknowledged_at?: string | null;
+  resolved_at?: string | null;
+  prediction_id?: number | null;
+  explanation_ref?: string | null;
+}
+
 class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -105,5 +129,41 @@ export const api = {
         method: "POST",
         body: JSON.stringify({ include_shap: includeShap }),
       }
+    ),
+  getAlertPolicy: () => request<AlertPolicy>("/alerts/policy"),
+  listAlerts: (params?: {
+    status?: string;
+    patient_id?: string;
+    limit?: number;
+    offset?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.status) qs.set("status", params.status);
+    if (params?.patient_id) qs.set("patient_id", params.patient_id);
+    if (params?.limit !== undefined) qs.set("limit", String(params.limit));
+    if (params?.offset !== undefined) qs.set("offset", String(params.offset));
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return request<{ alerts: AlertRecord[] }>(`/alerts${suffix}`);
+  },
+  listPatientAlerts: (id: string, status?: string) => {
+    const suffix = status ? `?status=${encodeURIComponent(status)}` : "";
+    return request<{ alerts: AlertRecord[] }>(
+      `/patients/${encodeURIComponent(id)}/alerts${suffix}`
+    );
+  },
+  evaluatePatientAlerts: (id: string) =>
+    request<{ alerts: AlertRecord[] }>(
+      `/patients/${encodeURIComponent(id)}/alerts/evaluate`,
+      { method: "POST", body: JSON.stringify({}) }
+    ),
+  acknowledgeAlert: (patientId: string, alertId: string) =>
+    request<AlertRecord>(
+      `/patients/${encodeURIComponent(patientId)}/alerts/${encodeURIComponent(alertId)}/acknowledge`,
+      { method: "POST" }
+    ),
+  resolveAlert: (patientId: string, alertId: string) =>
+    request<AlertRecord>(
+      `/patients/${encodeURIComponent(patientId)}/alerts/${encodeURIComponent(alertId)}/resolve`,
+      { method: "POST" }
     ),
 };

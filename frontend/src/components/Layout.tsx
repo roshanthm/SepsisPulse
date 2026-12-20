@@ -1,4 +1,4 @@
-import { Activity, LayoutDashboard, Users } from "lucide-react";
+import { Activity, Bell, LayoutDashboard, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { api, type HealthResponse } from "../api/client";
@@ -56,6 +56,10 @@ export function Layout() {
             <NavLink to="/patients" className={navClass}>
               <Users className="h-4 w-4" />
               Patient Management
+            </NavLink>
+            <NavLink to="/alerts" className={navClass}>
+              <Bell className="h-4 w-4" />
+              Alert Management
             </NavLink>
           </nav>
         </div>

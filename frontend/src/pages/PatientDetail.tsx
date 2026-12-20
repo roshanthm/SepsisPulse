@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { Link, useParams } from "react-router-dom";
 import {
   api,
+  type AlertRecord,
   type ObservationRecord,
   type Patient,
   type PredictionResult,
@@ -18,6 +19,8 @@ export function PatientDetail() {
   const [observations, setObservations] = useState<ObservationRecord[]>([]);
   const [prediction, setPrediction] = useState<PredictionResult | null>(null);
   const [trajectory, setTrajectory] = useState<PredictionResult[]>([]);
+  const [alerts, setAlerts] = useState<AlertRecord[]>([]);
+  const [alertsBusy, setAlertsBusy] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
@@ -36,10 +39,15 @@ export function PatientDetail() {
   const loadData = useCallback(() => {
     if (!patientId) return;
     setLoading(true);
-    Promise.all([api.getPatient(patientId), api.getObservations(patientId)])
-      .then(([p, obsRes]) => {
+    Promise.all([
+      api.getPatient(patientId),
+      api.getObservations(patientId),
+      api.listPatientAlerts(patientId),
+    ])
+      .then(([p, obsRes, alertRes]) => {
         setPatient(p);
         setObservations(obsRes.observations);
+        setAlerts(alertRes.alerts);
         const maxHr = obsRes.observations.reduce((m, o) => Math.max(m, o.ICULOS), 0);
         setIculos(String(maxHr + 1));
         setError(null);
@@ -144,6 +152,50 @@ export function PatientDetail() {
       setReplayError(err instanceof Error ? err.message : "Replay failed");
     } finally {
       setReplayLoading(false);
+    }
+  };
+
+  const handleEvaluateAlerts = async () => {
+    if (!patientId || alertsBusy) return;
+    setAlertsBusy(true);
+    setError(null);
+    try {
+      const res = await api.evaluatePatientAlerts(patientId);
+      setAlerts(res.alerts);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to evaluate alerts");
+    } finally {
+      setAlertsBusy(false);
+    }
+  };
+
+  const handleAcknowledgeAlert = async (alertId: string) => {
+    if (!patientId || alertsBusy) return;
+    setAlertsBusy(true);
+    setError(null);
+    try {
+      await api.acknowledgeAlert(patientId, alertId);
+      const res = await api.listPatientAlerts(patientId);
+      setAlerts(res.alerts);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to acknowledge alert");
+    } finally {
+      setAlertsBusy(false);
+    }
+  };
+
+  const handleResolveAlert = async (alertId: string) => {
+    if (!patientId || alertsBusy) return;
+    setAlertsBusy(true);
+    setError(null);
+    try {
+      await api.resolveAlert(patientId, alertId);
+      const res = await api.listPatientAlerts(patientId);
+      setAlerts(res.alerts);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to resolve alert");
+    } finally {
+      setAlertsBusy(false);
     }
   };
 
@@ -270,6 +322,74 @@ export function PatientDetail() {
         onRunReplay={handleReplay}
         canReplay={observations.length > 0}
       />
+
+      {/* Patient Research Alerts */}
+      <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-slate-900">Research Alert History</h2>
+            <p className="text-xs text-slate-500">
+              Experimental research alerts from uncalibrated model scores — not clinical diagnoses.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleEvaluateAlerts}
+            disabled={alertsBusy}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+          >
+            {alertsBusy ? "Updating..." : "Evaluate Alerts"}
+          </button>
+        </div>
+
+        {alerts.length === 0 ? (
+          <div className="text-xs text-slate-500">
+            No persisted alerts for this patient.
+          </div>
+        ) : (
+          <div className="divide-y divide-slate-200 border border-slate-200 rounded-lg">
+            {alerts.map((a) => (
+              <div
+                key={a.alert_id}
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-4 py-2.5 text-xs"
+              >
+                <div className="space-y-0.5">
+                  <div className="font-medium text-slate-900">
+                    ICULOS {a.trigger_iculos} · Score {a.trigger_score.toFixed(4)} (threshold{" "}
+                    {a.threshold.toFixed(2)})
+                  </div>
+                  <div className="text-slate-500">
+                    Status: <span className="font-medium text-slate-800">{a.status}</span> · Policy{" "}
+                    <span className="font-mono">{a.policy_version}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {a.status === "Active" && (
+                    <button
+                      type="button"
+                      disabled={alertsBusy}
+                      onClick={() => handleAcknowledgeAlert(a.alert_id)}
+                      className="rounded-md border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                    >
+                      Acknowledge
+                    </button>
+                  )}
+                  {a.status !== "Resolved" && (
+                    <button
+                      type="button"
+                      disabled={alertsBusy}
+                      onClick={() => handleResolveAlert(a.alert_id)}
+                      className="rounded-md bg-slate-900 px-2.5 py-1 font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+                    >
+                      Resolve
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Historical Measurement Timeline */}
       <ClinicalTimeline observations={observations} />
